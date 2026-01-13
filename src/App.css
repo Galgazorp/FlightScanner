@@ -100,4 +100,7 @@ section { background: rgba(255,255,255,0.05); border-radius: 12px; margin-bottom
 .platform-name { font-weight: 600; color: #f1f5f9; margin-bottom: 0.25rem; }
 .platform-tag { font-size: 0.7rem; color: #94a3b8; }
 .footer { text-align: center; padding: 1.5rem; color: #64748b; border-top: 1px solid rgba(255,255,255,0.1); }
+
+.view-prices-btn { display: flex; align-items: center; justify-content: center; gap: 0.5rem; margin-top: 0.75rem; padding: 0.6rem 1rem; background: linear-gradient(135deg, #3b82f6, #2563eb); color: white; text-decoration: none; border-radius: 6px; font-size: 0.85rem; font-weight: 600; transition: all 0.2s; }
+.view-prices-btn:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(59,130,246,0.4); background: linear-gradient(135deg, #2563eb, #1d4ed8); }
 @media (max-width: 768px) { .form-row, .tracking-grid, .results-summary { grid-template-columns: 1fr; } }

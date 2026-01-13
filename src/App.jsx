@@ -1,6 +1,9 @@
 import { useState } from "react";
-import { Plane, MapPin, Calendar, DollarSign, TrendingDown, AlertCircle, CheckCircle, Clock, Search, Shield, Eye, EyeOff, ChevronDown, ChevronUp, Info, Zap, Globe, Bell } from "lucide-react";
+import { Plane, MapPin, Calendar, DollarSign, TrendingDown, AlertCircle, CheckCircle, Clock, Search, Shield, Eye, EyeOff, ChevronDown, ChevronUp, Info, Zap, Globe, Bell, ExternalLink } from "lucide-react";
 import "./App.css";
+
+const getFlightUrl = (origin, dest, depart, ret) =>
+  `https://www.google.com/travel/flights?q=flights+from+${origin}+to+${dest}+on+${depart}+return+${ret}`;
 
 const AIRPORTS = {
   BDL: { name: "Hartford", alts: ["PVD","BOS","JFK"] },
@@ -111,6 +114,7 @@ export default function App() {
                 <div className="route-meta"><span><Plane size={14}/> {r.airline}</span><span><Clock size={14}/> {r.duration}</span><span>{r.stops ? r.stops + " stop" : "Nonstop"}</span></div>
                 {r.note && <div className="route-note"><Info size={14}/> {r.note}</div>}
                 {r.type === "hidden-city" && <div className="warning-box"><AlertCircle size={14}/><span>One-way only, no checked bags</span></div>}
+                <a href={getFlightUrl(r.origin, r.destination, depart, ret)} target="_blank" rel="noopener noreferrer" className="view-prices-btn"><ExternalLink size={14}/> View Real Prices</a>
               </div>))}</div>
             </div>)}
           </section>
